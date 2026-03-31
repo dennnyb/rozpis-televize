@@ -29,9 +29,7 @@
 
 body {
   font-family: var(--font-body);
-  background: linear-gradient(-45deg, var(--bg-gradient-start), var(--bg-gradient-mid), var(--bg-gradient-end));
-  background-size: 400% 400%;
-  animation: gradientBG 15s ease infinite;
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-mid), var(--bg-gradient-end));
   color: var(--text-main);
   height: 100vh;
   width: 100vw;
@@ -39,19 +37,6 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-}
-
-/* Background gradient animation */
-@keyframes gradientBG {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
 }
 
 /* Main App Wrapper */
@@ -163,8 +148,6 @@ body {
   box-shadow: var(--card-shadow);
   border-radius: 24px;
   padding: 30px 40px;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   transition: all 0.4s ease;
   animation: fadeIn 0.6s ease forwards;
   opacity: 0;
