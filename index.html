@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>TV Dashboard - Today's Events</title>
+        
+        <!-- Preconnect to Google Fonts for faster loading -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        
+        <!-- Modern clean fonts: Outfit for display, Inter for details -->
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+        
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <div id="app">
+            <header class="dashboard-header">
+                <div class="time-container">
+                    <h1 id="time" class="time-text"></h1>
+                    <div id="date" class="date-text"></div>
+                </div>
+            </header>
+
+            <main class="dashboard-main">
+                <div id="events-list" class="events-container">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <span>Synchronizace kalendáře...</span>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <script src="config.js"></script>
+        <script src="app.js"></script>
+    </body>
+</html>

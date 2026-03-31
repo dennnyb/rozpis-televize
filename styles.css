@@ -1,0 +1,287 @@
+/* Modern TV Dashboard - Light Theme */
+:root {
+  /* Dynamic Color Palette */
+  --bg-gradient-start: #f8fbff;
+  --bg-gradient-mid: #eef5fc;
+  --bg-gradient-end: #e6f0fa;
+  
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-border: rgba(255, 255, 255, 1);
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  
+  --accent-color: #2563eb;
+  --accent-gradient: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  --active-text: #ffffff;
+  
+  /* Typography Variables for 1080p+ TV viewing */
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(-45deg, var(--bg-gradient-start), var(--bg-gradient-mid), var(--bg-gradient-end));
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: var(--text-main);
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden; /* Avoid scrollbars on TV */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Background gradient animation */
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Main App Wrapper */
+#app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 40px 60px;
+  gap: 40px;
+}
+
+/* Header Section */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 3px solid rgba(0,0,0,0.05);
+  padding-bottom: 20px;
+  animation: slideDown 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.time-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.time-text {
+  font-family: var(--font-display);
+  font-size: 8rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 5px;
+}
+
+.date-text {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.location-container {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.location-container h2 {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.location-container p {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--accent-color);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+/* Main Content Area */
+.dashboard-main {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.events-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+  width: 100%;
+  /* Hide scrollbar but allow smooth scrolling if many items */
+  overflow-y: auto;
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+  padding-bottom: 20px;
+}
+.events-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Single Event Card */
+.event-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  border-radius: 24px;
+  padding: 30px 40px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+  animation: fadeIn 0.6s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.event-item.active {
+  background: var(--accent-gradient);
+  color: var(--active-text);
+  transform: scale(1.02);
+  box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
+  border: none;
+}
+
+.event-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.event-title {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: var(--text-main);
+  transition: color 0.3s;
+}
+
+.event-item.active .event-title,
+.event-item.active .event-subtitle {
+  color: var(--active-text);
+}
+
+.event-subtitle {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.event-time-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 250px;
+}
+
+.event-time {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--accent-color);
+  background: var(--card-bg);
+  padding: 10px 20px;
+  border-radius: 12px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+  display: inline-block;
+  min-width: 180px;
+  text-align: center;
+}
+
+.event-item.active .event-time {
+  background: rgba(255,255,255,0.2);
+  color: var(--active-text);
+  box-shadow: none;
+}
+
+/* Utilities */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  font-size: 2.5rem;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  gap: 20px;
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid var(--card-border);
+  border-top-color: var(--accent-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.no-events {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 3rem;
+  font-family: var(--font-display);
+  color: var(--text-muted);
+  background: var(--card-bg);
+  border-radius: 24px;
+  padding: 60px;
+  border: 2px dashed rgba(0,0,0,0.1);
+}
+
+.refresh-text {
+  font-size: 1.5rem;
+  font-family: var(--font-body);
+  margin-top: 15px;
+  color: var(--accent-color);
+  font-weight: 500;
+}
